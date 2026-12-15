@@ -1,0 +1,9 @@
+# SwiftPM and app build output
+.build/
+build/
+*.xcodeproj/
+.swiftpm/
+
+# Editor and OS files
+.vscode/
+.DS_Store

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Hardened runtime: camera access must be declared. Not sandboxed (Accessibility control of
+	     other apps does not work from the sandbox). No network entitlement: Sightline makes no
+	     network requests; scripts/check-privacy.sh enforces that in code. -->
+	<key>com.apple.security.device.camera</key>
+	<true/>
+</dict>
+</plist>

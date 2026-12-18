@@ -130,6 +130,17 @@ make cpu       # average CPU of the running app over 60 s
 
 Ideas that would make great contributions: a gaze-triggered Universal Control hand-off, a calibration quality report, and support for more pane-aware editors.
 
+## Known limits
+
+Being upfront saves you time:
+
+- **Mac only.** Needs macOS 14 or newer, a camera, and the Xcode Command Line Tools.
+- **You must grant Accessibility yourself.** macOS does not let an app turn this on for you.
+- **Recalibrate after setup changes.** Moving a monitor, the camera or the lid angle can send focus to the wrong screen until you recalibrate from the menu.
+- **Lighting matters.** A bright window behind you can make the camera lose your face.
+
+Found a gap? [Open an issue](https://github.com/Adnanali5454/sightline-gaze-focus/issues).
+
 ## 🤝 Contributing
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md). Report security issues privately as described in [SECURITY.md](SECURITY.md).

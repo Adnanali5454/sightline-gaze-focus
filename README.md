@@ -18,6 +18,57 @@
 
 ---
 
+
+## See it in action
+
+<p align="center">
+  <img src="docs/assets/hero.png" alt="Sightline hero" width="100%">
+</p>
+
+### Demo (animated illustration)
+
+<p align="center">
+  <a href="docs/assets/demo.mp4"><img src="docs/assets/demo.gif" alt="Sightline demo: an animated illustration of head turns moving keyboard focus between two displays and panes" width="88%"></a>
+  <br><sub>Animated illustration, not a screen recording (28 s). Click for the full-quality MP4. This is an illustration, not a screen recording: the app needs a camera and Accessibility permission, so the motion graphic shows what it does using the real thresholds (300 ms dwell, hysteresis, off-screen rejection, typing hold).</sub>
+</p>
+
+### Animated walkthrough
+
+<p align="center">
+  <a href="docs/assets/walkthrough.mp4"><img src="docs/assets/walkthrough.gif" alt="Sightline animated walkthrough" width="88%"></a>
+  <br><sub>Feature walkthrough. Click for the MP4.</sub>
+</p>
+
+### Screenshots
+
+<table>
+<tr><td width="50%"><a href="docs/assets/01-typing-display1.png"><img src="docs/assets/01-typing-display1.png" alt="Typing in Display 1"></a><br><b>Typing in Display 1</b><br><sub>Focus follows where you already work.</sub></td><td width="50%"><a href="docs/assets/02-dwell.png"><img src="docs/assets/02-dwell.png" alt="Dwell before switching"></a><br><b>Dwell before switching</b><br><sub>Turn your head toward another screen; a 300 ms dwell confirms it.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/03-focus-moved.png"><img src="docs/assets/03-focus-moved.png" alt="Focus moves"></a><br><b>Focus moves</b><br><sub>Keystrokes land on the screen you are facing. No click needed.</sub></td><td width="50%"><a href="docs/assets/04-pane-focus.png"><img src="docs/assets/04-pane-focus.png" alt="Pane-aware focus"></a><br><b>Pane-aware focus</b><br><sub>Eye position picks the split pane inside editors and terminals.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/05-offscreen-ignored.png"><img src="docs/assets/05-offscreen-ignored.png" alt="Off-screen gaze ignored"></a><br><b>Off-screen gaze ignored</b><br><sub>Looking at your phone changes nothing.</sub></td><td width="50%"><a href="docs/assets/term-01-privacy-gate.png"><img src="docs/assets/term-01-privacy-gate.png" alt="Privacy gate (real output)"></a><br><b>Privacy gate (real output)</b><br><sub>make check fails the build if any network code appears.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/term-02-build.png"><img src="docs/assets/term-02-build.png" alt="Build (real output)"></a><br><b>Build (real output)</b><br><sub>swift build with only the Xcode Command Line Tools.</sub></td><td></td></tr>
+</table>
+
+### How it works
+
+Each camera frame becomes head pose and pupil features, a per-user calibrated classifier picks a screen, and a pure-Swift decision engine decides whether to act, then the focus planner uses the Accessibility API to raise the window or pane.
+
+```mermaid
+sequenceDiagram
+  participant Cam as Camera
+  participant Vis as Vision pose + pupils
+  participant Cls as Screen classifier
+  participant Eng as Decision engine
+  participant AX as Accessibility API
+  Cam->>Vis: frame
+  Vis->>Cls: yaw, pitch, roll, pupils
+  Cls->>Eng: screen / pane guess
+  Note over Eng: dwell 300 ms, hysteresis,<br/>typing hold, mouse suppression
+  Eng->>AX: focus screen / raise window / focus pane
+  AX-->>Eng: done
+```
+
+<sub>All media above was captured from a local run against seeded dummy data (fake names, `example.com` addresses). The animation is an illustration that uses the documented behaviour, not footage of the app. Nothing in these captures used a camera or Accessibility access. The unit tests need the Swift Testing module, which is not in the Command Line Tools on this machine, so they were not run here.</sub>
+
 ## The problem
 
 On macOS, keyboard focus stays in the last window you clicked. With two or three displays you look at another screen, start typing, and your keystrokes land in the window you just left. Sightline removes the "click first" step: **turn to a screen and type.**

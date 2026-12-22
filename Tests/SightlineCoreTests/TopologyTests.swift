@@ -55,7 +55,7 @@ struct TopologyTests {
         let zones: [ZoneID: Double] = [.display(Self.builtin.key): 0.7, .foreign("other-mac"): 0.3]
         let data = try JSONEncoder().encode(zones)
         let json = String(decoding: data, as: UTF8.self)
-        #expect(json.contains("\"foreign:mac-studio\""))
+        #expect(json.contains("\"foreign:other-mac\""))
         #expect(json.contains("\"display:37D8832A-2D66-02CA-B9F7-8F30A301B230\""))
         #expect(try JSONDecoder().decode([ZoneID: Double].self, from: data) == zones)
         #expect(ZoneID(rawValue: "bogus") == nil)

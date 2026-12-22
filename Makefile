@@ -19,7 +19,17 @@ APP         := $(BUILD_DIR)/$(APP_NAME).app
 # ships _Testing_Foundation without its module, so cross-import overlays are disabled for test builds.
 # None of this is needed with Xcode.
 CLT_FW      := /Library/Developer/CommandLineTools/Library/Developer/Frameworks
-TEST_FLAGS  := $(if $(wildcard /Applications/Xcode.app),,-Xswiftc -F -Xswiftc $(CLT_FW) -Xswiftc -Xfrontend -Xswiftc -disable-cross-import-overlays -Xlinker -F -Xlinker $(CLT_FW) -Xlinker -rpath -Xlinker $(CLT_FW))
+# Toolchain: use Xcode when it is installed, even if xcode-select points at the Command Line Tools. The macOS 27
+# Command Line Tools ship a SwiftUI whose @State macro needs a plugin only Xcode has, so without Xcode we build
+# against the macOS 26 SDK, which the same tools include.
+XCODE       := $(wildcard /Applications/Xcode.app)
+CLT_SDK26   := $(wildcard /Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk)
+ifneq ($(XCODE),)
+export DEVELOPER_DIR ?= $(XCODE)/Contents/Developer
+else ifneq ($(CLT_SDK26),)
+export SDKROOT ?= $(CLT_SDK26)
+endif
+TEST_FLAGS  := $(if $(XCODE),,-Xswiftc -F -Xswiftc $(CLT_FW) -Xswiftc -Xfrontend -Xswiftc -disable-cross-import-overlays -Xlinker -F -Xlinker $(CLT_FW) -Xlinker -rpath -Xlinker $(CLT_FW))
 
 .PHONY: all build test app install run check signing reset-permissions cpu clean
 

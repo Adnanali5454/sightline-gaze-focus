@@ -57,12 +57,14 @@ public enum CalibrationPlan {
     public static let deskZone = ZoneID.foreign("desk")
 
     /// Staggered 3-4-3-4 grid (research: Blignaut 2014), unit coordinates inside the inset rect.
-    static let gridLayout: [CGPoint] = [
+    /// The tuple type is spelled out: without it Swift 6.4 gives up with "unable to type-check in reasonable time".
+    private static let gridUnits: [(Double, Double)] = [
         (0.25, 0.0), (0.5, 0.0), (0.75, 0.0),
         (1.0, 1.0 / 3), (2.0 / 3, 1.0 / 3), (1.0 / 3, 1.0 / 3), (0.0, 1.0 / 3),
         (0.25, 2.0 / 3), (0.5, 2.0 / 3), (0.75, 2.0 / 3),
         (1.0, 1.0), (2.0 / 3, 1.0), (1.0 / 3, 1.0), (0.0, 1.0),
-    ].map { CGPoint(x: $0.0, y: $0.1) }  // Snake order: rows alternate direction to keep travel short.
+    ]  // Snake order: rows alternate direction to keep travel short.
+    static let gridLayout: [CGPoint] = gridUnits.map { CGPoint(x: $0.0, y: $0.1) }
 
     /// The full calibration: every display's grid, edge ping-pong across shared edges, the boundary rows and
     /// blind targets for each foreign zone, and (optionally) a desk step.

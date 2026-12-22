@@ -1,4 +1,5 @@
-import AVFoundation
+// @preconcurrency: older Swift 6 compilers treat AVCaptureSession as non-Sendable and refuse the preview layer below.
+@preconcurrency import AVFoundation
 import CoreGraphics
 import Foundation
 import SightlineCore

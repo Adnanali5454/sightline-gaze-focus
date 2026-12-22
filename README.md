@@ -104,6 +104,8 @@ Every decision-making part (classifier, dwell timers, hysteresis, typing hold, m
 
 ## 📦 Install
 
+New to this? Follow the [step-by-step guide](docs/STEP_BY_STEP.md). It starts from an empty computer.
+
 Requirements: a Mac on **macOS 14 or newer** with a camera, and the **Xcode Command Line Tools** (`xcode-select --install`). Full Xcode is not needed.
 
 ```bash
